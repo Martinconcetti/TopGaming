@@ -2,6 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" href="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1780847852/file_000000003adc720eb0f9d6399dffcbd4_4_tazjf5.png">
+<link rel="preconnect" href="https://firestore.googleapis.com">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
+<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Top Gaming | Lo mejor en Hardware y PCs Gamer</title>
   <meta name="description" content="Encuentra los mejores componentes, notebooks gamer y accesorios en Top Gaming." />
@@ -1361,6 +1365,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   100% { left: 100%; width: 30%; }
 }
 
+
+/* ===== buscador: la "x" ya no se superpone con la lupa ===== */
+.search-box input[type=search]{-webkit-appearance:none;appearance:none;padding-right:50px}
+.search-box input[type=search]::-webkit-search-cancel-button,.search-box input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.search-box input:focus{transform:none}
+.search-box .search-icon{left:18px;pointer-events:none}
+.search-box .clear-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;padding:0;border:none;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#9ca3af;z-index:2;transition:background .2s ease,color .2s ease}
+.search-box .clear-btn[hidden]{display:none}
+.search-box .clear-btn:hover{background:rgba(0,255,255,.12);color:#00ffff}
+.search-box .clear-btn i{position:static;transform:none;left:auto;top:auto;color:inherit;font-size:15px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -1391,12 +1405,10 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   </video>
 </section>
 
-<div id="search-container" class="search-box">
-  <i class="fas fa-search"></i>
-  <input type="text" id="searchInput" placeholder="Buscar hardware, periféricos, componentes..."/>
-  <span class="clear-btn" onclick="clearSearch()">
-  <i class="fa-solid fa-xmark"></i>
-</span>
+<div id="search-container" class="search-box" role="search">
+  <i class="fas fa-search search-icon" aria-hidden="true"></i>
+  <input type="search" id="searchInput" placeholder="Buscar hardware, periféricos, componentes..." autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="Buscar productos"/>
+  <button type="button" id="clearBtn" class="clear-btn" onclick="clearSearch(true)" aria-label="Borrar búsqueda" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
 </div>
 
 <section class="categories" id="categories">
@@ -1406,7 +1418,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     <!-- CATEGORIA 1 -->
     <div class="category-card" onclick="loadProducts('tarjeta grafica')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876173/hardware_vkmdf1.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876173/hardware_vkmdf1.jpg"
            alt="Tarjetas Graficas" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Tarjetas Graficas</p>
@@ -1414,84 +1426,84 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
     <!-- CATEGORIA 2 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('procesadores')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876272/procesadores_mthwyl.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876272/procesadores_mthwyl.jpg"
            alt="procesadores" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Procesadores</p>
     </div>
         <!-- CATEGORIA 3 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('teclado')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876967/3befb271101af2047238ca1441f7093a_zixh0x.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876967/3befb271101af2047238ca1441f7093a_zixh0x.jpg"
            alt="teclados" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Teclados</p>
     </div>
         <!-- CATEGORIA 4 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('Memoria Ram')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876968/af72fe589dae7efc03954e2ce6ea5af8_du733t.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876968/af72fe589dae7efc03954e2ce6ea5af8_du733t.jpg"
            alt="memoria ram" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Memoria Ram</p>
     </div>
         <!-- CATEGORIA 5 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('motherboard')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876968/dac7ab0cba38927274574d1ee7384e82_wg2jrk.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876968/dac7ab0cba38927274574d1ee7384e82_wg2jrk.jpg"
            alt="motherboard" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Motherboard</p>
     </div>
         <!-- CATEGORIA 6 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('mouse')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876969/2a1486a8e7c84836e19efad981bf4043_c8yoxo.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759876969/2a1486a8e7c84836e19efad981bf4043_c8yoxo.jpg"
            alt="mouse" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Mouse</p>
     </div>
         <!-- CATEGORIA 7 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('joysticks')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937845/2b7f94bec77968b4d695e9623d5ec699_cxm7bu.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937845/2b7f94bec77968b4d695e9623d5ec699_cxm7bu.jpg"
            alt="joystick" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Joystick</p>
     </div>
         <!-- CATEGORIA 8 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('notebooks')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937868/c9859714f6d488ec3b7a3489e9294d99_gsnkgh.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937868/c9859714f6d488ec3b7a3489e9294d99_gsnkgh.jpg"
            alt="notebooks" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Notebooks</p>
     </div>
     <!-- CATEGORIA 9 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('monitores')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937869/c231797fca8a424bd3643bc6016ee9a4_yyirnb.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937869/c231797fca8a424bd3643bc6016ee9a4_yyirnb.jpg"
            alt="monitores" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Monitores</p>
     </div>
     <!-- CATEGORIA 10 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('audio')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937869/ae180a4d5beb2b02d92cd05b6e6565f5_w0kmcc.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937869/ae180a4d5beb2b02d92cd05b6e6565f5_w0kmcc.jpg"
            alt="Auriculares" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Auriculares</p>
     </div>
     <!-- CATEGORIA 11 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('gabinetes')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937869/058c21bc0382258608f6b96c989bb20e_u620kr.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759937869/058c21bc0382258608f6b96c989bb20e_u620kr.jpg"
            alt="gabinetes" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Gabinetes</p>
     </div>
     <!-- CATEGORIA 12 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('refrigeracion')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764201087/e7484d877a3c767405b3929859c24537_ozav84.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764201087/e7484d877a3c767405b3929859c24537_ozav84.jpg"
            alt="refrigeracion" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Refrigeracion</p>
     </div>
     <!-- CATEGORIA 13 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('almacenamiento')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764279996/00d0dd0b1a0359bb77dc6622621301de_cpwg7v.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764279996/00d0dd0b1a0359bb77dc6622621301de_cpwg7v.jpg"
            alt="almacenamiento" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Almacenamiento</p>
@@ -1499,7 +1511,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     
         <!-- CATEGORIA 14 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('computadoras')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768666642/4489306ccaa1d994eb7ce20d18b352fa_yomrik.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768666642/4489306ccaa1d994eb7ce20d18b352fa_yomrik.jpg"
            alt="computadoras" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Computadoras</p>
@@ -1507,7 +1519,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 16 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('gaming')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768666655/7c6c3e4698685ea6e661a6e46e585d13_wy7jqd.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768666655/7c6c3e4698685ea6e661a6e46e585d13_wy7jqd.jpg"
            alt="conectividad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Gaming</p>
@@ -1516,14 +1528,14 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 15 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('smartwatch')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667993/bd8d8f287d5004397afc6b29a74f1f51_xj24nl.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667993/bd8d8f287d5004397afc6b29a74f1f51_xj24nl.jpg"
            alt="smart watch" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Smart Watch</p>
     </div>
         <!-- CATEGORIA 16 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('hardware')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882548/21eb9999a1ce6e39e01b62f306107263_roh7cd.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882548/21eb9999a1ce6e39e01b62f306107263_roh7cd.jpg"
            alt="conectividad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Hardware</p>
@@ -1531,7 +1543,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 16 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('imagen')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882534/6a6eafd7d49ccf13cd1a5fa991552423_fodw08.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882534/6a6eafd7d49ccf13cd1a5fa991552423_fodw08.jpg"
            alt="conectividad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Imagen</p>
@@ -1540,7 +1552,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
             <!-- CATEGORIA 16 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('audio')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882546/195e1060b4aa9c20e5db41b16e31fb2b_pkzvm4.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882546/195e1060b4aa9c20e5db41b16e31fb2b_pkzvm4.jpg"
            alt="conectividad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Audio</p>
@@ -1549,7 +1561,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 16 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('cables')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882542/43b9d80acb8e994fdaeeeb13c223a234_bark1k.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774882542/43b9d80acb8e994fdaeeeb13c223a234_bark1k.jpg"
            alt="conectividad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Cables</p>
@@ -1557,7 +1569,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 16 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('conectividad')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768666655/7c6c3e4698685ea6e661a6e46e585d13_wy7jqd.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768666655/7c6c3e4698685ea6e661a6e46e585d13_wy7jqd.jpg"
            alt="conectividad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Conectividad</p>
@@ -1565,7 +1577,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 17 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('energia')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667107/6d0a9e031b180c31addc0f1a98e668b3_w97hvs.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667107/6d0a9e031b180c31addc0f1a98e668b3_w97hvs.jpg"
            alt="energia" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Energia</p>
@@ -1573,7 +1585,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 18 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('impresion')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667298/4a34edf685cb08c5f17d92093b11d03f_tjy8va.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667298/4a34edf685cb08c5f17d92093b11d03f_tjy8va.jpg"
            alt="impresion" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">impresión</p>
@@ -1581,7 +1593,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 19 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('seguridad')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667975/72068838176cc3993741f48158c38f9e_z1xgid.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768667975/72068838176cc3993741f48158c38f9e_z1xgid.jpg"
            alt="seguridad" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Seguridad</p>
@@ -1589,7 +1601,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
         <!-- CATEGORIA 20 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('herramientas')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768668004/0e37e7bba4b33836214512ed03c0a244_qog3br.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1768668004/0e37e7bba4b33836214512ed03c0a244_qog3br.jpg"
            alt="herramientas" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Herramientas</p>
@@ -1597,7 +1609,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
                <!-- CATEGORIA 21 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('outlet')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774647631/172de23d0f62554ff8de02ff7f702c4a_vowf4s.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774647631/172de23d0f62554ff8de02ff7f702c4a_vowf4s.jpg"
            alt="herramientas" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Outlet</p>
@@ -1605,7 +1617,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
            <!-- CATEGORIA 22 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('perifericos')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774646955/00edf234cf09a2f202bfe26aa1ae14a5_hmx6qb.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774646955/00edf234cf09a2f202bfe26aa1ae14a5_hmx6qb.jpg"
            alt="herramientas" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Perifericos</p>
@@ -1613,7 +1625,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
            <!-- CATEGORIA 23 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('telefonia')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774646579/ec1cf9849918de03ce0c828d75aacda4_k1os76.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774646579/ec1cf9849918de03ce0c828d75aacda4_k1os76.jpg"
            alt="herramientas" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Telefonia</p>
@@ -1621,7 +1633,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
            <!-- CATEGORIA 24 (Ejemplo) -->
     <div class="category-card" onclick="loadProducts('varios')">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774647306/c8d451d821ae5e76f88b89227f099e1d_v9g1nm.jpg"
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1774647306/c8d451d821ae5e76f88b89227f099e1d_v9g1nm.jpg"
            alt="herramientas" class="category-img">
       <div class="category-overlay"></div>
       <p class="category-text">Varios</p>
@@ -1669,48 +1681,48 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
   <div class="brands-carousel" id="carousel-brands">
     <div class="brands-track">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763908808/aorus_tuzktd.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763908808/amd_asnm6l.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763908808/apple_ngucj1.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942124/gigabyte_aieins.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942124/asus_l4belc.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942125/dell_x7z1s0.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942124/corsair_otxc7j.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942136/le8861l44d-lexar-logo-lexar-logo-black-art-of-visuals_1_q1a6ev">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942126/gx-gaming_logo_1_f2k4h9.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942126/hiksemi_logo_1_nukt4r.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942134/hyperx_qqkujp.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942134/intel_trydhx.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942134/kingston_rs9iz8.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942140/lenovo_em8ocy.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942140/logo_kolke_krwqqs.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942141/Logo_LG_Ultragear_vnxl66.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942141/logitech_ail9e1.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942142/Logo-Bosllo-footer-yellow_1_yvyhim.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942147/logo-Gfast_zckzft.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942148/logo-xtechamericas_qtle0a.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942147/logo-patriot_2_k9ykjs.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942147/logo-nisuta_ofpcd2.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942149/msi_vbppjr.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942153/netmak_logo_1_yzxkw9.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942154/nvidia_wrpqin.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942154/palit_zf7hoi.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942154/ozone-logo_1_bhi9bm.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/Phillips-Logo-2008-2013_1_vr49sc.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/png-transparent-adata-hd-logo_1_h7dim6.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/redragon-logo-png_seeklogo-432578_1_feh9zm.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/png-transparent-seagate-logo_1_ihlpru.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942165/png-transparent-jbl-logo-thumbnail_2_xneieg.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942166/soul-gaming-logo-1280x640_1_vtk2ca.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942166/thermaltake_pdbgmd.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942166/samsung_js88tb.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942168/trust_gdxpgs.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942173/wacomblanco_dftepd.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942173/Verbatim-logo_1_taprqp.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942174/winco_logo0_tesg2f.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942174/Western-Digital-Logo-2004_1_aa7q9j.png">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942174/xiaomi-brand-logo-phone-symbol-with-name-white-design-chinese-m">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942180/xpg_logo_1_f5e8s3.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763908808/aorus_tuzktd.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763908808/amd_asnm6l.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763908808/apple_ngucj1.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942124/gigabyte_aieins.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942124/asus_l4belc.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942125/dell_x7z1s0.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942124/corsair_otxc7j.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942136/le8861l44d-lexar-logo-lexar-logo-black-art-of-visuals_1_q1a6ev">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942126/gx-gaming_logo_1_f2k4h9.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942126/hiksemi_logo_1_nukt4r.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942134/hyperx_qqkujp.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942134/intel_trydhx.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942134/kingston_rs9iz8.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942140/lenovo_em8ocy.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942140/logo_kolke_krwqqs.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942141/Logo_LG_Ultragear_vnxl66.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942141/logitech_ail9e1.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942142/Logo-Bosllo-footer-yellow_1_yvyhim.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942147/logo-Gfast_zckzft.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942148/logo-xtechamericas_qtle0a.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942147/logo-patriot_2_k9ykjs.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942147/logo-nisuta_ofpcd2.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942149/msi_vbppjr.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942153/netmak_logo_1_yzxkw9.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942154/nvidia_wrpqin.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942154/palit_zf7hoi.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942154/ozone-logo_1_bhi9bm.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/Phillips-Logo-2008-2013_1_vr49sc.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/png-transparent-adata-hd-logo_1_h7dim6.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/redragon-logo-png_seeklogo-432578_1_feh9zm.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942160/png-transparent-seagate-logo_1_ihlpru.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942165/png-transparent-jbl-logo-thumbnail_2_xneieg.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942166/soul-gaming-logo-1280x640_1_vtk2ca.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942166/thermaltake_pdbgmd.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942166/samsung_js88tb.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942168/trust_gdxpgs.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942173/wacomblanco_dftepd.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942173/Verbatim-logo_1_taprqp.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942174/winco_logo0_tesg2f.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942174/Western-Digital-Logo-2004_1_aa7q9j.png">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942174/xiaomi-brand-logo-phone-symbol-with-name-white-design-chinese-m">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1763942180/xpg_logo_1_f5e8s3.png">
     </div>
   </div>
 </section>
@@ -1766,17 +1778,17 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
   <div class="carousel-fade">
     <div class="carousel-slide active">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764202011/c43c7483f738c1934665a9b98e94a3fd_fmm91v.jpg" alt="Setup 1">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764202011/c43c7483f738c1934665a9b98e94a3fd_fmm91v.jpg" alt="Setup 1">
       <div class="carousel-overlay"></div>
     </div>
 
     <div class="carousel-slide">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764202012/1ea27b86469ce105a335988735dffd57_xvyqcw.jpg" alt="Setup 2">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764202012/1ea27b86469ce105a335988735dffd57_xvyqcw.jpg" alt="Setup 2">
       <div class="carousel-overlay"></div>
     </div>
 
     <div class="carousel-slide">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764218236/07335b6a0515d77c07ab8e4ba6258967_rk415j.png" alt="Setup 3">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1764218236/07335b6a0515d77c07ab8e4ba6258967_rk415j.png" alt="Setup 3">
       <div class="carousel-overlay"></div>
     </div>
   </div>
@@ -1790,7 +1802,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   <div id="footer-contact" class="footer-content">
     
     <div class="footer-logo">
-      <img src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759531309/TopGaming_logo_superior_ecyw9c.png" alt="Top Gaming">
+      <img loading="lazy" decoding="async" src="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759531309/TopGaming_logo_superior_ecyw9c.png" alt="Top Gaming">
       <p>Tu tienda gamer de confianza.</p>
     </div>
 
@@ -1839,441 +1851,224 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   </div>
 </footer>
 
-<script>
-    let desdeBusqueda = false;
-let todosLosProductos = [];
-
-function cargarProductosGlobal() {
-  fetch(PRODUCT_URL)
-    .then(res => res.json())
-    .then(productos => {
-      todosLosProductos = productos;
-      console.log("JSON listo para buscar 🔥");
-    });
-}
-
-document.addEventListener("DOMContentLoaded", cargarProductosGlobal);
-searchInput.addEventListener("input", () => {
-  const texto = searchInput.value.toLowerCase();
-  const header = document.getElementById("searchHeader");
-const titulo = document.getElementById("searchResultsTitle");
-
-
-  if (texto === "") {
-    header.style.display = "none";
-    desdeBusqueda = false;
-    showCategories(false);
-    return;
-  }
-
-  desdeBusqueda = true;
-
-  const resultados = todosLosProductos
-    .filter(p => (p.nombre || "").toLowerCase().includes(texto))
-    .slice(0, 20);
-
-  productosFiltrados = resultados;
-header.style.display = "block";
-titulo.innerText = `RESULTADOS: "${texto.toUpperCase()}"`;
-  showProducts(false);
-
-  paginaActual = 1;
-  renderPagina(1);
-});
-
-// ===========================
-//   MENÚ
-// ===========================
-function toggleMenu() {
-  const menu = document.querySelector('.menu');
-  const toggle = document.querySelector('.menu-toggle');
-
-  menu.classList.toggle('active');
-  toggle.classList.toggle('active');
-}
-
-// Cerrar menú automáticamente al hacer click
-document.querySelectorAll('.menu a').forEach(link => {
-  link.addEventListener('click', () => {
-    document.querySelector('.menu').classList.remove('active');
-    document.querySelector('.menu-toggle').classList.remove('active');
-  });
-});
-
-// ===========================
-//   URL DEL JSON
-// ===========================
-const PRODUCT_URL = "https://res.cloudinary.com/dlgwd3dsq/raw/upload/productos_principal_1_ljrilp.json";
-
-async function loadProducts() {
-  const res = await fetch(PRODUCT_URL, { cache: "no-store" });
-  return await res.json();
-}
-  // ===========================
-//   MANEJO DE VISTAS
-// ===========================
-function showCategories() {
-  document.querySelector("#categories").classList.remove("hidden-view");
-  document.querySelector("#products").classList.add("hidden-view");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function showProducts() {
-  document.querySelector("#categories").classList.add("hidden-view");
-  document.querySelector("#products").classList.remove("hidden-view");
-}
-
-
-// ===========================
-//   PAGINACIÓN - VARIABLES
-// ===========================
-let productosFiltrados = [];
-let paginaActual = 1;
-const productosPorPagina = 12;
-
-
-// ===========================
-//   CARGAR PRODUCTOS
-// ===========================
-function loadProducts(category) {
-  showProducts(); 
-  document.getElementById('products-title').innerText = `Productos de ${category}`;
-
-  const container = document.getElementById('products-container');
-  container.innerHTML = '<p style="text-align:center;">Cargando productos...</p>';
-
-  fetch(PRODUCT_URL)
-    .then(res => res.json())
-    .then(productos => {
-      
-      // 🔹 Filtrar productos por categoría y solo los que están en stock
-      productosFiltrados = productos.filter(p => 
-        p.categoria?.toLowerCase() === category.toLowerCase() && p.en_stock
-      );
-
-      // 🔹 Reiniciar la paginación
-      paginaActual = 1;
-
-      // 🔹 Mostrar mensaje si no hay productos
-      if (productosFiltrados.length === 0) {
-        container.innerHTML = `<p style="text-align:center;">No hay productos disponibles en ${category}</p>`;
-        return;
-      }
-
-      // 🔹 Render de la primera página
-      renderPagina(paginaActual);
-    })
-    .catch(err => {
-      console.error(err);
-      container.innerHTML = "<p>Error al cargar productos.</p>";
-    });
-}
-productosOriginales = productos;
-
-productosFiltrados = productos.filter(p => {
-  const c = p.categoria || "";
-  return c === category || c.startsWith(category + "/");
-});
-
-const subcats = getSubcategorias(productosFiltrados, category);
-renderSubcategorias(subcats, category);
-
-paginaActual = 1;
-renderPagina(1);
-
-
-
-// ===========================
-//   RENDERIZAR UNA PÁGINA
-// ===========================
-function renderPagina(numPagina) {
-  const container = document.getElementById("products-container");
-  container.innerHTML = "";
-
-  const inicio = (numPagina - 1) * productosPorPagina;
-  const fin = inicio + productosPorPagina;
-
-  const paginaProductos = productosFiltrados.slice(inicio, fin);
-
-  paginaProductos.forEach((p, i) => {
-    const img = p.imagen || "https://via.placeholder.com/300x200?text=Sin+Imagen";
-    const nombre = p.nombre;
-    const precio = p.precio_tarjeta;
-
-    const card = document.createElement('div');
-    card.className = 'producto';
-    card.style.animationDelay = `${i * 0.05}s`;
-
-    // Si productosOriginales está vacío (porque venimos directo de búsqueda), buscamos en todosLosProductos
-const arrayDeRespaldo = productosOriginales.length > 0 ? productosOriginales : todosLosProductos;
-
-const indexReal = arrayDeRespaldo.findIndex(prod => prod.nombre === p.nombre);
-
-console.log(nombre, indexReal);
-
-
-console.log(nombre, indexReal);
-
-card.innerHTML = `
-  <div class="imagen" style="background-image:url('${img}')"></div>
-
-  <h3>${nombre}</h3>
-
-  <p class="precio">
-    $ ${Number(p.precio_final || precio).toLocaleString("es-AR")}
-  </p>
-
-  <p class="precio-efectivo">
-    Efectivo / Transferencia
-  </p>
-
-  ${p.precio_tarjeta ? `
-    <p class="precio-cuotas">
-      Tarjeta: $ ${Number(p.precio_tarjeta).toLocaleString("es-AR")}
-    </p>
-  ` : ""}
-
-${p.precio_3_cuotas ? `
-  <p class="precio-cuotas">
-    3 Cuotas de $ ${Math.ceil(Number(p.precio_3_cuotas) / 3).toLocaleString("es-AR")}
-  </p>
-` : ""}
-
-<button class="btn-vermas" onclick="verProducto(${indexReal})">
-  Ver detalle
+<button id="btnScrollTop" aria-label="Volver arriba">
+  ↑
 </button>
-`;
-
-    container.appendChild(card);
-  });
-
-  renderPaginacion();
-
-  container.scrollIntoView({ behavior: 'smooth' });
-}
-
-
-
-// ===========================
-//   PAGINACIÓN VISUAL
-// ===========================
-function renderPaginacion() {
-  const totalPaginas = Math.ceil(productosFiltrados.length / productosPorPagina);
-  const pag = document.getElementById("pagination");
-  pag.innerHTML = "";
-
-  const maxVisible = 5; // cuántas páginas mostrar
-  let inicio = Math.max(1, paginaActual - 2);
-  let fin = Math.min(totalPaginas, inicio + maxVisible - 1);
-
-  // Ajuste si estamos al final
-  if (fin - inicio < maxVisible - 1) {
-    inicio = Math.max(1, fin - maxVisible + 1);
-  }
-
-  // ◀ Flecha anterior
-  const prev = document.createElement("button");
-  prev.className = "arrow";
-  prev.innerHTML = "&#10094;";
-  prev.disabled = paginaActual === 1;
-  prev.onclick = () => cambiarPagina(paginaActual - 1);
-  pag.appendChild(prev);
-
-  // Primera página + ...
-  if (inicio > 1) {
-    pag.appendChild(crearBotonPagina(1));
-    if (inicio > 2) {
-      pag.appendChild(crearDots());
-    }
-  }
-
-  // Páginas visibles
-  for (let i = inicio; i <= fin; i++) {
-    pag.appendChild(crearBotonPagina(i));
-  }
-
-  // Última página + ...
-  if (fin < totalPaginas) {
-    if (fin < totalPaginas - 1) {
-      pag.appendChild(crearDots());
-    }
-    pag.appendChild(crearBotonPagina(totalPaginas));
-  }
-
-  // ▶ Flecha siguiente
-  const next = document.createElement("button");
-  next.className = "arrow";
-  next.innerHTML = "&#10095;";
-  next.disabled = paginaActual === totalPaginas;
-  next.onclick = () => cambiarPagina(paginaActual + 1);
-  pag.appendChild(next);
-}
-
-// helpers
-function crearBotonPagina(num) {
-  const btn = document.createElement("button");
-  btn.innerText = num;
-
-  if (num === paginaActual) {
-    btn.classList.add("active-page");
-  }
-
-  btn.onclick = () => cambiarPagina(num);
-  return btn;
-}
-
-function crearDots() {
-  const span = document.createElement("span");
-  span.innerText = "...";
-  span.style.color = "#ff6a00";
-  span.style.padding = "0 6px";
-  return span;
-}
-
-
-// ===========================
-//   CAMBIAR PÁGINA
-// ===========================
-function cambiarPagina(num) {
-  paginaActual = num;
-  renderPagina(paginaActual);
-}
-
-</script>
 <script>
-  let currentFade = 0;
-  const slidesFade = document.querySelectorAll(".carousel-slide");
-
-  function nextFade() {
-    slidesFade[currentFade].classList.remove("active");
-    currentFade = (currentFade + 1) % slidesFade.length;
-    slidesFade[currentFade].classList.add("active");
-  }
-
-  setInterval(nextFade, 4000); // Cambia cada 4s
-</script>
-<script>
-
-// ==== NUEVO: detectar subcategorías ====
-
-function getSubcategorias(listaProductos, categoriaPrincipal) {
-  const subcats = new Set();
-
-  listaProductos.forEach(p => {
-    if (!p.categoria) return;
-
-    const partes = p.categoria.split("/"); 
-    if (partes[0] === categoriaPrincipal && partes.length > 1) {
-      subcats.add(partes[1]); 
-    }
-  });
-
-  return Array.from(subcats);
+const $ = id => document.getElementById(id);
+let desdeBusqueda = false;
+const closeMenu = () => { document.querySelector(".menu").classList.remove("active"); document.querySelector(".menu-toggle").classList.remove("active"); };
+function toggleMenu() { document.querySelector(".menu").classList.toggle("active"); document.querySelector(".menu-toggle").classList.toggle("active"); }
+document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", closeMenu));
+/* vistas: home (categorías) | list (productos) | detail (producto) */
+function setView(v) {
+  $("categories").classList.toggle("hidden-view", v !== "home");
+  $("products").classList.toggle("hidden-view", v !== "list");
+  $("product-view").classList.toggle("hidden-view", v !== "detail");
 }
+function showCategories() { setView("home"); scrollTo({ top: 0, behavior: "smooth" }); }
+function goHome() { $("product-view-container").innerHTML = ""; setView("home"); scrollTo({ top: 0, behavior: "smooth" }); }
+function goCategories() { $("product-view-container").innerHTML = ""; setView("home"); $("categories").scrollIntoView({ behavior: "smooth" }); }
+function hideProductView() { const s = $("search-container"); if (s) s.style.display = "block"; setView("list"); scrollTo({ top: 0, behavior: "smooth" }); }
+const syncClear = () => { const b = $("clearBtn"); if (b) b.hidden = !$("searchInput").value; };
+function clearSearch(keepFocus) { const i = $("searchInput"); i.value = ""; syncClear(); i.dispatchEvent(new Event("input")); if (keepFocus) i.focus(); }
+/* carrusel del header */
+let currentFade = 0; const slidesFade = document.querySelectorAll(".carousel-slide");
+if (slidesFade.length) setInterval(() => { slidesFade[currentFade].classList.remove("active"); currentFade = (currentFade + 1) % slidesFade.length; slidesFade[currentFade].classList.add("active"); }, 4000);
+/* botón subir */
+const btn = $("btnScrollTop");
+addEventListener("scroll", () => { if (scrollY > 300) { btn.style.display = "flex"; btn.style.opacity = "1"; } else { btn.style.opacity = "0"; setTimeout(() => btn.style.display = "none", 200); } });
+btn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getFirestore, collection, query, where, getDocs, getDoc, doc, limit, startAfter, documentId } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyCs7_ChkZMxbhsy1ZxiZbvL8jF0XQd4VgI",
+  authDomain: "topgaming-3b378.firebaseapp.com",
+  projectId: "topgaming-3b378",
+  storageBucket: "topgaming-3b378.firebasestorage.app",
+  messagingSenderId: "146243956092",
+  appId: "1:146243956092:web:1cc1c0dd3d75b6bbfc88f9"
+};
+const MP_ACTIVO = false;   // poner en true cuando el checkout con Mercado Pago esté listo
+const WA = "5492993258947", PAGE = 24, PH = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27200%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%23111%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27%23555%27 font-family=%27sans-serif%27 font-size=%2718%27 text-anchor=%27middle%27%3ESin imagen%3C/text%3E%3C/svg%3E";
+const LOGO = "https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759531309/TopGaming_logo_superior_ecyw9c.png";
+const db = getFirestore(initializeApp(firebaseConfig));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const thumb = (u, w) => u ? (u.includes("res.cloudinary.com") && u.includes("/upload/") && !/\/upload\/[a-z]+_/.test(u) ? u.replace("/upload/", `/upload/f_auto,q_auto,w_${w}/`) : u) : PH;
+const msg = t => `<p style="color:#aaa;padding:30px;text-align:center;grid-column:1/-1">${t}</p>`;
+const skeleton = Array(8).fill(`<div class="producto" style="opacity:.35;animation:pulsoGamer 1s infinite alternate"><div class="imagen"></div><h3>&nbsp;</h3><p class="precio">&nbsp;</p></div>`).join("");
+const ls = { get: k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const toLegacy = d => ({ id: d.id, nombre: d.nombre || "", imagen: d.imagen || "", descripcion: d.descripcion || "",
+  precio_tarjeta: Number(d.precio || d.precioEfectivo || 0), precio_final: Number(d.precioEfectivo || 0), precio_3_cuotas: Number(d.precio3Cuotas || 0) });
+let CATS = null, cur = null, detalle = null;       // CATS = null → quedan las tarjetas fijas del HTML
+const mem = new Map(), docs = new Map();
 
+/* ================= CATEGORÍAS: se muestran al instante desde la copia local y se actualizan en segundo plano ================= */
+const grid = document.querySelector("#categories .category-grid");
+const slugOf = el => el.dataset.s || ((el.getAttribute("onclick") || "").match(/loadProducts\('([^']+)'/) || [])[1];
+grid.addEventListener("click", e => { const c = e.target.closest(".category-card"); const s = c && slugOf(c); if (s) loadProducts(s); });
+grid.addEventListener("mouseover", e => { const c = e.target.closest(".category-card"), s = c && slugOf(c); if (s && !mem.has(s)) first(s, getSt(s)).catch(() => {}); });   // precarga al pasar el mouse
+function mapCats(list) {
+  return list.map(c => ({ s: c.slug, n: c.nombre, i: c.imagen, p: c.parent || null, o: c.orden ?? 999, h: c.parent ? c.enInicio === true : c.enInicio !== false }))
+    .sort((a, b) => a.o - b.o || a.n.localeCompare(b.n));
+}
+function drawHome() {
+  grid.innerHTML = CATS.filter(c => c.h).map(c => `<div class="category-card" data-s="${esc(c.s)}"><img src="${esc(thumb(c.i, 500))}" alt="${esc(c.n)}" class="category-img" loading="lazy" decoding="async"><div class="category-overlay"></div><p class="category-text">${esc(c.n)}</p></div>`).join("");
+}
+(async () => {
+  const saved = ls.get("tg_cats");
+  if (saved && saved.l.length) { CATS = mapCats(saved.l); drawHome(); if (Date.now() - saved.t < 300000) return; }
+  try {
+    const list = (await getDocs(collection(db, "categorias"))).docs.map(d => d.data());
+    if (!list.length) return;
+    const nuevo = JSON.stringify(list); ls.set("tg_cats", { t: Date.now(), l: list });
+    if (!saved || JSON.stringify(saved.l) !== nuevo) { CATS = mapCats(list); drawHome(); if (cur) subUI(cur.slug.split("/")[0], cur.slug); }
+  } catch {}
+})();
 
-// ==== NUEVO: renderizar subcategorías ====
+/* ================= PRODUCTOS POR CATEGORÍA ================= */
+function cardHTML(d, i) {
+  const p = toLegacy(d), precio = p.precio_final || p.precio_tarjeta;
+  return `<div class="producto" style="animation-delay:${Math.min(i, 12) * 0.05}s">
+  <div class="imagen"><img src="${esc(thumb(p.imagen, 400))}" alt="${esc(p.nombre)}" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:contain"></div>
+  <h3>${esc(p.nombre)}</h3>
+  <p class="precio">${precio ? "$ " + precio.toLocaleString("es-AR") : "Consultar precio"}</p>
+  ${p.precio_final ? `<p class="precio-efectivo">Efectivo / Transferencia</p>` : ""}
+  ${p.precio_tarjeta ? `<p class="precio-cuotas">Tarjeta: $ ${p.precio_tarjeta.toLocaleString("es-AR")}</p>` : ""}
+  ${p.precio_3_cuotas ? `<p class="precio-cuotas">3 Cuotas de $ ${Math.ceil(p.precio_3_cuotas / 3).toLocaleString("es-AR")}</p>` : ""}
+  <button class="btn-vermas" onclick="verProducto('${d.id}')">Ver detalle</button></div>`;
+}
+const getSt = slug => {
+  let st = mem.get(slug);
+  if (!st) { const c = ls.get("tg_p_" + slug); st = { items: c && Date.now() - c.t < 864e5 ? c.i : [], last: null, done: false, fresh: false, p: null }; mem.set(slug, st); }
+  return st;
+};
+async function fetchPage(slug, st, replace, all) {
+  const field = slug.includes("/") ? "subcategoria" : "categoria";
+  const snap = await getDocs(query(collection(db, "productos"), where(field, "==", slug), ...(!replace && st.last ? [startAfter(st.last)] : []), ...(all ? [] : [limit(PAGE)])));
+  const items = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; docs.set(d.id, p); return p; }).filter(p => p.activo !== false);
+  if (replace) st.items = items; else st.items.push(...items);
+  st.last = snap.docs[snap.docs.length - 1] || st.last; st.done = !!all || snap.size < PAGE;
+}
+function first(slug, st) {   // primera página fresca: una sola vez por visita, y queda guardada para la próxima
+  if (!st.p) st.p = fetchPage(slug, st, true).then(() => { st.fresh = true; ls.set("tg_p_" + slug, { t: Date.now(), i: st.items.slice(0, PAGE) }); }).catch(e => { st.p = null; throw e; });
+  return st.p;
+}
+function subUI(parent, slug) {
+  const subs = (CATS || []).filter(x => x.p === parent), box = $("subcategory-container");
+  if (!subs.length) { box.style.display = "none"; return; }
+  const isSub = slug !== parent, all = $("btnAll"), sel = $("subcategorySelect");
+  box.style.display = "flex"; all.classList.toggle("active", !isSub);
+  sel.innerHTML = `<option value="">Subcategoría</option>` + subs.map(x => `<option value="${esc(x.s)}">${esc(x.n.toUpperCase())}</option>`).join("");
+  sel.value = isSub ? slug : "";
+  all.onclick = () => loadProducts(parent);
+  sel.onchange = () => sel.value && loadProducts(sel.value);
+}
+function more(c0) {
+  const st = c0.st;
+  $("pagination").innerHTML = st.fresh && !st.done ? `<button id="btnMore">Ver más productos</button>` : "";
+  const b = $("btnMore");
+  if (b) b.onclick = async () => {
+    b.disabled = true; b.textContent = "Cargando…"; const n0 = st.items.length;
+    try { await fetchPage(c0.slug, st, false); } catch {}
+    if (cur !== c0) return;
+    $("products-container").insertAdjacentHTML("beforeend", st.items.slice(n0).map(cardHTML).join(""));   // solo agrega: las tarjetas anteriores no se vuelven a animar
+    c0.sig = st.items.map(p => p.id).join(); more(c0);
+  };
+}
+function renderAll(c0) {
+  const st = c0.st, sig = st.items.map(p => p.id).join(), box = $("products-container");
+  if (c0.sig !== sig || !box.children.length) {
+    box.innerHTML = st.items.length ? st.items.map(cardHTML).join("") : msg(`No hay productos en esta ${c0.slug.includes("/") ? "subcategoría" : "categoría"} todavía.`); c0.sig = sig;
+  }
+  more(c0);
+}
+async function loadProducts(slug) {
+  const parent = slug.split("/")[0], c = CATS && CATS.find(x => x.s === slug), st = getSt(slug), c0 = cur = { slug, st, sig: null };
+  $("searchInput").value = ""; syncClear(); $("searchHeader").style.display = "none";
+  setView("list"); scrollTo({ top: 0 });
+  $("products-title").innerText = (c ? c.n : slug).toUpperCase();
+  subUI(parent, slug); $("pagination").innerHTML = "";
+  if (st.items.length) renderAll(c0); else $("products-container").innerHTML = skeleton;   // lo guardado se ve al instante
+  try { await first(slug, st); } catch { if (!st.items.length && cur === c0) $("products-container").innerHTML = msg("No pudimos cargar los productos. Probá de nuevo en un momento."); return; }
+  if (cur === c0) renderAll(c0);
+}
+window.loadProducts = loadProducts;
 
-function renderSubcategorias(subcats, categoriaPrincipal) {
-  const cont = document.getElementById("subcategory-container");
-  cont.innerHTML = ""; 
-
-  if (subcats.length === 0) {
-    cont.style.display = "none";
+/* ================= BUSCADOR (índice liviano armado por el dashboard) ================= */
+let IDX = null, seq = 0, timer;
+async function loadIndex() {
+  if (IDX) return IDX;
+  const meta = await getDoc(doc(db, "indice", "meta")), v = meta.exists() ? meta.data().v : 0;
+  if (!v) return IDX = [];
+  const saved = ls.get("tg_idx"); if (saved && saved.v === v) return IDX = saved.l;
+  const snaps = await Promise.all([...Array(8).keys()].map(i => getDoc(doc(db, "indice", "c" + i))));
+  IDX = snaps.flatMap(s => s.exists() ? s.data().l : []); ls.set("tg_idx", { v, l: IDX });
+  return IDX;
+}
+async function getMany(ids) {
+  const need = ids.filter(i => !docs.has(i)), parts = [];
+  for (let i = 0; i < need.length; i += 10) parts.push(getDocs(query(collection(db, "productos"), where(documentId(), "in", need.slice(i, i + 10)))));
+  (await Promise.all(parts)).forEach(s => s.docs.forEach(d => docs.set(d.id, { id: d.id, ...d.data() })));
+  return ids.map(i => docs.get(i)).filter(p => p && p.activo !== false);
+}
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+async function buscar() {
+  const texto = $("searchInput").value.trim().toLowerCase(), my = ++seq;
+  if (!texto) return;
+  desdeBusqueda = true; cur = null; setView("list");
+  $("searchHeader").style.display = "block"; $("subcategory-container").style.display = "none"; $("products-title").innerText = ""; $("pagination").innerHTML = "";
+  $("searchResultsTitle").innerText = `RESULTADOS: "${texto.toUpperCase()}"`;
+  $("products-container").innerHTML = skeleton;
+  try {
+    const idx = await loadIndex(), words = norm(texto).split(/\s+/).filter(Boolean), compact = words.join("");
+    const pool = idx.length ? idx.map(s => { const k = s.indexOf("|"); return [s.slice(0, k), s.slice(k + 1)]; }) : [...docs.values()].map(p => [p.id, p.nombre || ""]);
+    const hits = [];
+    for (const [id, name] of pool) {
+      const n = norm(name);
+      if (words.every(w => n.includes(w)) || n.replace(/[\s\-_./]/g, "").includes(compact)) hits.push([n.startsWith(words[0]) ? 0 : n.includes(" " + words[0]) ? 1 : 2, name.length, id]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const ids = hits.map(x => x[2]);
+    if (my !== seq) return;
+    const items = await getMany(ids.slice(0, PAGE)); if (my !== seq) return;
+    $("products-container").innerHTML = items.length ? items.map(cardHTML).join("") : msg("No encontramos productos con esa búsqueda.");
+    if (ids.length > PAGE) $("pagination").innerHTML = `<p style="color:#9ca3af;text-align:center">Mostrando ${PAGE} de ${ids.length}. Escribí más palabras para afinar la búsqueda.</p>`;
+  } catch { if (my === seq) $("products-container").innerHTML = msg("No pudimos buscar en este momento. Probá de nuevo."); }
+}
+$("searchInput").addEventListener("input", () => {
+  closeMenu(); clearTimeout(timer); syncClear();
+  if (!$("searchInput").value.trim()) {
+    const estabaBuscando = desdeBusqueda; seq++; desdeBusqueda = false; $("searchHeader").style.display = "none";
+    if (estabaBuscando) showCategories();      // si solo estaba escribiendo, no se mueve nada de lugar
     return;
   }
+  timer = setTimeout(buscar, 250);
+});
+$("searchInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); buscar(); $("searchInput").blur(); }
+  else if (e.key === "Escape") clearSearch(true);
+});
+$("searchInput").addEventListener("focus", () => { loadIndex().catch(() => {}); });   // deja listo el índice mientras escribís
 
-  cont.style.display = "flex";
-
-  subcats.forEach(sc => {
-    const btn = document.createElement("button");
-    btn.className = "subcat-btn";
-    btn.innerText = sc.toUpperCase();
-
-    btn.onclick = () => filtrarPorSubcategoria(categoriaPrincipal, sc);
-
-    cont.appendChild(btn);
-  });
-}
-
-
-// ==== NUEVO: Filtrar productos por subcategoría ====
-
-function filtrarPorSubcategoria(categoriaPrincipal, subcat) {
-  productosFiltrados = productosOriginales.filter(p => {
-    return p.categoria === `${categoriaPrincipal}/${subcat}`;
-  });
-
-  paginaActual = 1;
-  renderPagina(paginaActual);
-}
-
-
-// ===========================
-//   MODIFICAR loadProducts
-// ===========================
-
-let productosOriginales = [];
-
-function loadProducts(category) {
-  showProducts(); 
-  document.getElementById('products-title').innerText = `Productos de ${category}`;
-
-  const container = document.getElementById('products-container');
-  container.innerHTML = '<p style="text-align:center;">Cargando productos...</p>';
-
-  fetch(PRODUCT_URL)
-    .then(res => res.json())
-    .then(productos => {
-
-      // Guardamos todos los productos
-      productosOriginales = productos;
-
-      // Filtrar por categoría principal
-      productosFiltrados = productos.filter(p => {
-        const c = p.categoria || "";
-        return c === category || c.startsWith(category + "/");
-      });
-
-      // Detectar subcategorías
-      const subcats = getSubcategorias(productosFiltrados, category);
-
-      // Renderizar botones
-      renderSubcategorias(subcats, category);
-
-      paginaActual = 1;
-      renderPagina(1);
-    })
-    .catch(err => {
-      console.error(err);
-      container.innerHTML = "<p>Error al cargar productos.</p>";
-    });
-}
-// ===========================
-//   VISTA INDIVIDUAL
-// ===========================
-function verProducto(id) {
-  //document.getElementById("search-container").style.display = "none";
-   // Aseguramos que busque en el array global con stock completo si no se entró por categoría
-  const arrayDeRespaldo = productosOriginales.length > 0 ? productosOriginales : todosLosProductos;
-  
-  const p = arrayDeRespaldo[id];
-  if (!p) return;
-
-  showProductView(); // MOSTRAR LA VISTA INDIVIDUAL
-
-  const cont = document.getElementById("product-view-container");
-
-  // Inyectamos exactamente la estructura HTML y clases de mi versión visual premium
+/* ================= DETALLE ================= */
+window.verProducto = async id => {
+  setView("detail"); const cont = $("product-view-container"); cont.innerHTML = msg("Cargando…"); scrollTo({ top: 0 });
+  let d = docs.get(id);
+  if (!d) { try { const s = await getDoc(doc(db, "productos", id)); if (s.exists()) d = { id, ...s.data() }; } catch {} }
+  if (!d) { cont.innerHTML = msg("Este producto ya no está disponible."); return; }
+  const p = detalle = toLegacy(d);
   cont.innerHTML = `
     <div class="product-detail-layout" style="display: flex; flex-direction: row; gap: 40px; padding: 20px; background: #0a0a0a; color: #fff; align-items: flex-start; max-width: 1200px; margin: 0 auto; flex-wrap: wrap;">
 
       <div class="product-detail-img-box" style="flex: 1; min-width: 300px; background: #111827; border-radius: 16px; padding: 20px; display: flex; justify-content: center; align-items: center; border: 1px solid #1f2937; box-shadow: 0 10px 30px rgba(0,0,0,0.7);">
-        <img src="${p.imagen && p.imagen.length > 5 ? p.imagen : 'https://via.placeholder.com/400x300?text=Sin+Imagen'}" alt="${p.nombre}" style="max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 8px;">
+        <img src="${esc(thumb(p.imagen, 900))}" alt="${esc(p.nombre)}" style="max-width: 100%; max-height: 400px; object-fit: contain; border-radius: 8px;">
       </div>
 
       <div class="product-detail-info-box" style="flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px;">
-        <h2 style="font-size: 28px; font-weight: 700; color: #fff; line-height: 1.3; border-bottom: 2px solid #1f2937; padding-bottom: 15px; font-family: 'Chakra Petch', sans-serif;">${p.nombre}</h2>
+        <h2 style="font-size: 28px; font-weight: 700; color: #fff; line-height: 1.3; border-bottom: 2px solid #1f2937; padding-bottom: 15px; font-family: 'Chakra Petch', sans-serif;">${esc(p.nombre)}</h2>
         
         ${(() => {
           const precioEfectivo = p.precio_final || 0;
@@ -2302,14 +2097,13 @@ function verProducto(id) {
         })()}
 
         <a class="btn-buy"
-           href="https://wa.me/542993258947?text=Hola!%20quiero%20comprar%20${encodeURIComponent(p.nombre)}%0A%0A💳%20Precio:%20$${p.precio_tarjeta.toLocaleString('es-AR')}%0A💵%20Precio%20contado:%20$${p.precio_final.toLocaleString('es-AR')}%0A🧾%203%20cuotas:%20$${p.precio_3_cuotas.toLocaleString('es-AR')}%0A%0ATengo%20una%20consulta 👇"
+           href="https://wa.me/${WA}?text=Hola!%20quiero%20comprar%20${encodeURIComponent(p.nombre)}%0A%0A💳%20Precio:%20$${p.precio_tarjeta.toLocaleString('es-AR')}%0A💵%20Precio%20contado:%20$${p.precio_final.toLocaleString('es-AR')}%0A🧾%203%20cuotas:%20$${p.precio_3_cuotas.toLocaleString('es-AR')}%0A%0ATengo%20una%20consulta 👇"
            target="_blank"
            rel="noopener noreferrer"
-           onclick="guardarProducto('${p.nombre}')"
            style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #25d366; color: #fff; padding: 15px; border-radius: 10px; font-weight: 700; font-size: 18px; text-align: center; text-decoration: none; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3); transition: transform 0.2s, background 0.2s;">
           <i class="fab fa-whatsapp" style="font-size: 22px;"></i> Consultar por WhatsApp
         </a>
-<button id="btn-pagar-mp" onclick="iniciarPagoMercadoPago('${p.nombre}', ${p.precio_tarjeta}, '${p.imagen}')"
+${MP_ACTIVO ? `<button id="btn-pagar-mp" onclick="iniciarPagoMercadoPago()"
    style="display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; background: linear-gradient(180deg, #1f2937 0%, #111827 100%); color: #ffffff; border-radius: 4px; font-weight: 600; font-size: 15px; width: 100%; cursor: pointer; border: 1px solid #374151; font-family: 'Chakra Petch', sans-serif; text-transform: uppercase; letter-spacing: 2px; position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 10px rgba(0,0,0,0.5); transition: all 0.2s ease;">
   
   <div style="display: flex; align-items: center; gap: 12px;">
@@ -2322,7 +2116,7 @@ function verProducto(id) {
   </div>
 
   <div class="linea-neon" style="position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: #00d9ff; box-shadow: 0 0 8px #00d9ff; transition: all 0.3s ease;"></div>
-</button>
+</button>` : ""}
 
         <button class="btn-volver" onclick="hideProductView()" style="background: transparent; border: 1px solid #1f2937; color: #9ca3af; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px; transition: all 0.2s; font-family: inherit;">
           ← Volver al catálogo
@@ -2331,244 +2125,26 @@ function verProducto(id) {
         <div style="margin-top: 10px;">
           <h3 style="font-size: 16px; color: #9ca3af; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px;">Descripción del Producto</h3>
           <p class="desc" style="color: #d1d5db; line-height: 1.6; font-size: 15px; background: #111827; padding: 15px; border-radius: 10px; border: 1px solid #1f2937;">
-            ${p.descripcion ? p.descripcion : "Producto nuevo con garantía oficial."}
+            ${esc(p.descripcion || "Producto nuevo con garantía oficial.")}
           </p>
         </div>
       </div>
 
     </div>
   `;
-
   cont.scrollIntoView({ behavior: "smooth" });
-}
-
-function guardarProducto(nombre) {
-  localStorage.setItem("productoActivo", nombre);
-}
-
-window.addEventListener("load", () => {
-  const nombre = localStorage.getItem("productoActivo");
-  if (nombre) {
-    const producto = productos.find(p => p.nombre === nombre);
-    if (producto) {
-      showProductView(producto);
-    }
-    localStorage.removeItem("productoActivo");
-  }
-});
-  
-function showProductView() {
-  document.querySelector("#categories").classList.add("hidden-view");
-  document.querySelector("#products").classList.add("hidden-view");
-  document.querySelector("#product-view").classList.remove("hidden-view");
-}
-
-function hideProductView() {
-  // Cuando se vuelve, nos aseguramos de mostrar la barra de búsqueda general nuevamente
-  const searchBar = document.getElementById("search-container");
-  if (searchBar) searchBar.style.display = "block";
-
-  document.querySelector("#product-view").classList.add("hidden-view");
-  document.querySelector("#products").classList.remove("hidden-view");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-</script>
-<button id="btnScrollTop" aria-label="Volver arriba">
-  ↑
-</button>
-<script>
-  const btn = document.getElementById("btnScrollTop");
-
-  window.addEventListener("scroll", () => {
-  if (window.scrollY > 300) {
-    btn.style.display = "flex";
-    btn.style.opacity = "1";
-  } else {
-    btn.style.opacity = "0";
-    setTimeout(() => btn.style.display = "none", 200);
-  }
-});
-
-  btn.addEventListener("click", () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  });
-  
-  function goHome() {
-
-  // limpiar estado
-  localStorage.removeItem("productoActivo");
-  // 💥 limpiar contenido del producto
-  const cont = document.getElementById("product-view-container");
-  if (cont) cont.innerHTML = "";
-
-  // mostrar vistas
-  document.querySelector("#categories").classList.remove("hidden-view");
-  document.querySelector("#products").classList.add("hidden-view");
-
-  // ocultar detalle
-  const detail = document.getElementById("product-detail");
-  if (detail) detail.classList.add("hidden-view");
-
-  // scroll arriba
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-function goCategories() {
-  // Mostrar categorías
-  document.querySelector("#categories").classList.remove("hidden-view");
-  // Ocultar productos
-  document.querySelector("#products").classList.add("hidden-view");
-
-  // 🔴 CLAVE: ocultar vista individual del producto
-  const detail = document.getElementById("product-detail");
-  if (detail) detail.classList.add("hidden-view");
-
-  // (Opcional pero recomendado)
-  const cont = document.getElementById("product-view-container");
-  if (cont) cont.innerHTML = "";
-
-  // Scroll arriba
-  document.getElementById("categories").scrollIntoView({
-  behavior: "smooth"
-});
-}
-// ===========================
-//   SUBCATEGORÍAS
-// ===========================
-
-let categoriaActual = "";
-
-// Detectar subcategorías
-function getSubcategorias(listaProductos, categoriaPrincipal) {
-  const subcats = new Set();
-
-  listaProductos.forEach(p => {
-    if (!p.categoria) return;
-
-    const partes = p.categoria.split("/");
-    if (partes[0] === categoriaPrincipal && partes.length > 1) {
-      subcats.add(partes[1]);
-    }
-  });
-
-  return Array.from(subcats);
-}
-
-// Render UI (botón + select)
-function renderSubcategorias(subcats, categoriaPrincipal) {
-  const cont = document.getElementById("subcategory-container");
-  const select = document.getElementById("subcategorySelect");
-  const btnAll = document.getElementById("btnAll");
-
-  if (!subcats.length) {
-    cont.style.display = "none";
-    return;
-  }
-
-  categoriaActual = categoriaPrincipal;
-  cont.style.display = "flex";
-
-  // BOTÓN TODOS
-  btnAll.classList.add("active");
-  btnAll.onclick = () => filtrarTodos(categoriaPrincipal);
-
-  // SELECT
-  select.innerHTML = `<option value="">Subcategoría</option>`;
-
-  subcats.forEach(sc => {
-    const opt = document.createElement("option");
-    opt.value = sc;
-    opt.textContent = sc.toUpperCase();
-    select.appendChild(opt);
-  });
-
-  select.onchange = () => {
-    btnAll.classList.remove("active");
-    filtrarPorSubcategoria(categoriaPrincipal, select.value);
-  };
-}
-
-// Filtrar TODOS
-function filtrarTodos(categoriaPrincipal) {
-  productosFiltrados = productosOriginales.filter(p => {
-    const c = p.categoria || "";
-    return c === categoriaPrincipal || c.startsWith(categoriaPrincipal + "/");
-  });
-
-  document.getElementById("btnAll").classList.add("active");
-  document.getElementById("subcategorySelect").value = "";
-
-  paginaActual = 1;
-  renderPagina(1);
-}
-
-// Filtrar por subcategoría
-function filtrarPorSubcategoria(categoriaPrincipal, subcat) {
-  productosFiltrados = productosOriginales.filter(p => {
-    return p.categoria === `${categoriaPrincipal}/${subcat}`;
-  });
-
-  document.getElementById("btnAll").classList.remove("active");
-
-  paginaActual = 1;
-  renderPagina(1);
-}
-function clearSearch() {
-  const input = document.getElementById("searchInput");
-  input.value = "";
-  input.dispatchEvent(new Event("input"));
-}
-function iniciarPagoMercadoPago(titulo, precio, imagenUrl) {
-  const btn = document.getElementById("btn-pagar-mp");
-  
-  // 🎮 Animación de carga táctica activa
+};
+window.iniciarPagoMercadoPago = () => {
+  if (!MP_ACTIVO) return;
+  const btn = $("btn-pagar-mp"), p = detalle; if (!p) return;
   btn.disabled = true;
-
-  // Pasamos los datos limpios al servidor
-  const datosProducto = {
-    titulo: titulo,
-    precio: Number(precio),
-    imagen: imagenUrl || "https://via.placeholder.com/150"
-  };
-
-  console.log("Enviando datos tácticos:", datosProducto);
-
-  // 🚀 ATENCIÓN ACÁ: Usamos tu link real verificado
-  fetch("https://topgaming-backend.vercel.app/api", {
-    method: "POST",
-    headers: { 
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(datosProducto)
-  })
-  .then(res => {
-    if (!res.ok) {
-      throw new Error("El servidor respondió con un error de estado: " + res.status);
-    }
-    return res.json();
-  })
-  .then(data => {
-    if (data.init_point) {
-      // 🦅 Despegue directo a Mercado Pago
-      window.location.href = data.init_point;
-    } else {
-      alert("La respuesta del servidor no contiene el punto de inicio de pago.");
-      btn.disabled = false;
-    }
-  })
-  .catch(err => {
-    console.error("Error en la conexión:", err);
-    // Este alert nos va a cantar la verdad si algo falla
-    alert("Falla de conexión en el dispositivo:\n" + err.message + "\n\nVerificá tener internet o probar abriendo el archivo desde Chrome fuera de Acode.");
-    btn.disabled = false;
-  });
-}
-
-
-
+  fetch("https://topgaming-backend.vercel.app/api", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ titulo: p.nombre, precio: Number(p.precio_tarjeta), imagen: p.imagen || LOGO }) })
+    .then(r => { if (!r.ok) throw new Error("Error " + r.status); return r.json(); })
+    .then(d => { if (d.init_point) location.href = d.init_point; else { alert("No pudimos iniciar el pago. Probá de nuevo en unos minutos."); btn.disabled = false; } })
+    .catch(() => { alert("No pudimos iniciar el pago. Verificá tu conexión y probá de nuevo."); btn.disabled = false; });
+};
 </script>
 </body>
-  </html>
+</html>
+
