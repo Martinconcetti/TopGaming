@@ -1867,6 +1867,41 @@ function setView(v) {
   $("product-view").classList.toggle("hidden-view", v !== "detail");
 }
 function showCategories() { setView("home"); scrollTo({ top: 0, behavior: "smooth" }); }
+// Sincronizar vistas con el botón "Atrás" del navegador / celular
+let navegaDesdeHistorial = false;
+
+const setViewOriginal = setView;
+setView = function(v, push = true) {
+  setViewOriginal(v);
+  if (push && !navegaDesdeHistorial) {
+    history.pushState({ view: v }, "", "");
+  }
+  navegaDesdeHistorial = false;
+};
+
+// Estado inicial al cargar la web
+history.replaceState({ view: "home" }, "", "");
+
+window.addEventListener("popstate", (e) => {
+  const estado = e.state;
+  navegaDesdeHistorial = true;
+
+  if (!estado || estado.view === "home") {
+    const prodView = $("product-view-container");
+    if (prodView) prodView.innerHTML = "";
+    const searchBar = $("search-container");
+    if (searchBar) searchBar.style.display = "block";
+    setView("home", false);
+    scrollTo({ top: 0, behavior: "smooth" });
+  } else if (estado.view === "list") {
+    const searchBar = $("search-container");
+    if (searchBar) searchBar.style.display = "block";
+    setView("list", false);
+    scrollTo({ top: 0, behavior: "smooth" });
+  } else if (estado.view === "detail") {
+    setView("detail", false);
+  }
+});
 function goHome() { $("product-view-container").innerHTML = ""; setView("home"); scrollTo({ top: 0, behavior: "smooth" }); }
 function goCategories() { $("product-view-container").innerHTML = ""; setView("home"); $("categories").scrollIntoView({ behavior: "smooth" }); }
 function hideProductView() { const s = $("search-container"); if (s) s.style.display = "block"; setView("list"); scrollTo({ top: 0, behavior: "smooth" }); }
