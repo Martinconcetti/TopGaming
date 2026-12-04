@@ -1969,6 +1969,7 @@ function drawHome() {
 })();
 
 /* ================= PRODUCTOS POR CATEGORÍA ================= */
+  const visible = p => p.activo !== false && !(p.stock != nill && Number(p.stock) <= 0);
 function cardHTML(d, i) {
   const p = toLegacy(d), precio = p.precio_final || p.precio_tarjeta;
   return `<div class="producto" style="animation-delay:${Math.min(i, 12) * 0.05}s">
