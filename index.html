@@ -1969,7 +1969,7 @@ function drawHome() {
 })();
 
 /* ================= PRODUCTOS POR CATEGORÍA ================= */
-  const visible = p => p.activo !== false && !(p.stock != nill && Number(p.stock) <= 0);
+  const visible = p => p.activo !== false && !(p.stock != null && Number(p.stock) <= 0);
 function cardHTML(d, i) {
   const p = toLegacy(d), precio = p.precio_final || p.precio_tarjeta;
   return `<div class="producto" style="animation-delay:${Math.min(i, 12) * 0.05}s">
@@ -1989,7 +1989,7 @@ const getSt = slug => {
 async function fetchPage(slug, st, replace, all) {
   const field = slug.includes("/") ? "subcategoria" : "categoria";
   const snap = await getDocs(query(collection(db, "productos"), where(field, "==", slug), ...(!replace && st.last ? [startAfter(st.last)] : []), ...(all ? [] : [limit(PAGE)])));
-  const items = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; docs.set(d.id, p); return p; }).filter(p => p.activo !== false);
+  const items = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; docs.set(d.id, p); return p; }).filter(visible);
   if (replace) st.items = items; else st.items.push(...items);
   st.last = snap.docs[snap.docs.length - 1] || st.last; st.done = !!all || snap.size < PAGE;
 }
@@ -2053,7 +2053,7 @@ async function getMany(ids) {
   const need = ids.filter(i => !docs.has(i)), parts = [];
   for (let i = 0; i < need.length; i += 10) parts.push(getDocs(query(collection(db, "productos"), where(documentId(), "in", need.slice(i, i + 10)))));
   (await Promise.all(parts)).forEach(s => s.docs.forEach(d => docs.set(d.id, { id: d.id, ...d.data() })));
-  return ids.map(i => docs.get(i)).filter(p => p && p.activo !== false);
+  return ids.map(i => docs.get(i)).filter(p => p && visible);
 }
 const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 async function buscar() {
