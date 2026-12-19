@@ -3,14 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <link rel="icon" href="https://res.cloudinary.com/dlgwd3dsq/image/upload/v1780847852/file_000000003adc720eb0f9d6399dffcbd4_4_tazjf5.png">
-<link rel="shortcut icon" href="https://res.cloudinary.com/dlgwd3dsq/image/upload/w_48,h_48,c_pad,b_auto/v1780847852/file_000000003adc720eb0f9d6399dffcbd4_4_tazjf5.png">
-<link rel="icon" type="image/png" sizes="48x48" href="https://res.cloudinary.com/dlgwd3dsq/image/upload/w_48,h_48,c_pad,b_auto/v1780847852/file_000000003adc720eb0f9d6399dffcbd4_4_tazjf5.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://res.cloudinary.com/dlgwd3dsq/image/upload/w_192,h_192,c_pad,b_auto/v1780847852/file_000000003adc720eb0f9d6399dffcbd4_4_tazjf5.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://res.cloudinary.com/dlgwd3dsq/image/upload/w_180,h_180,c_pad,b_auto/v1780847852/file_000000003adc720eb0f9d6399dffcbd4_4_tazjf5.png">
-
-<link rel="preconnect" href="https://firestore.googleapis.com">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js">
-<link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Top Gaming | Lo mejor en Hardware y PCs Gamer</title>
   <meta name="description" content="Encuentra los mejores componentes, notebooks gamer y accesorios en Top Gaming." />
@@ -1380,6 +1372,16 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 .search-box .clear-btn[hidden]{display:none}
 .search-box .clear-btn:hover{background:rgba(0,255,255,.12);color:#00ffff}
 .search-box .clear-btn i{position:static;transform:none;left:auto;top:auto;color:inherit;font-size:15px;pointer-events:none}
+
+.footer-bottom {
+  width: 100%;
+  text-align: center;
+  border-top: 1px solid #1f2937; /* La línea divisoria a todo lo ancho */
+  padding-top: 20px;
+  margin-top: 30px;
+  color: #9ca3af;
+  font-size: 14px;
+}
 </style>
 </head>
 <body>
@@ -1815,7 +1817,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
   <h3>Secciones</h3>
 
   <div class="footer-links-list">
-    <a href="#">Inicio</a>
+    <a href="#home">Inicio</a>
     <a href="#categories">Categorías</a>
     <a href="#sobre-nosotros">Sobre Nosotros</a>
     <a href="#footer-contact">Contacto</a>
@@ -1843,16 +1845,17 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
        width="20" height="20" viewBox="0 0 32 32">
     <path fill="currentColor" d="M28 6H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2m-2.2 2L16 14.78L6.2 8ZM4 24V8.91l11.43 7.91a1 1 0 0 0 1.14 0L28 8.91V24Z"/>
   </svg>
-  topgamingcipolletti@gmail.com
+  contacto@topgaming.com
 </p>
 
   <a class="footer-whatsapp" href="https://wa.me/5492993258947" target="_blank">
     WhatsApp
   </a>
 </div>
+  </div>
 
-  <div class="footer-bottom">
-    © 2025 Top Gaming - Todos los derechos reservados
+<div class="footer-bottom">
+    ©  <span id="year"></span> Top Gaming - Todos los derechos reservados
   </div>
 </footer>
 
@@ -1872,41 +1875,6 @@ function setView(v) {
   $("product-view").classList.toggle("hidden-view", v !== "detail");
 }
 function showCategories() { setView("home"); scrollTo({ top: 0, behavior: "smooth" }); }
-// Sincronizar vistas con el botón "Atrás" del navegador / celular
-let navegaDesdeHistorial = false;
-
-const setViewOriginal = setView;
-setView = function(v, push = true) {
-  setViewOriginal(v);
-  if (push && !navegaDesdeHistorial) {
-    history.pushState({ view: v }, "", "");
-  }
-  navegaDesdeHistorial = false;
-};
-
-// Estado inicial al cargar la web
-history.replaceState({ view: "home" }, "", "");
-
-window.addEventListener("popstate", (e) => {
-  const estado = e.state;
-  navegaDesdeHistorial = true;
-
-  if (!estado || estado.view === "home") {
-    const prodView = $("product-view-container");
-    if (prodView) prodView.innerHTML = "";
-    const searchBar = $("search-container");
-    if (searchBar) searchBar.style.display = "block";
-    setView("home", false);
-    scrollTo({ top: 0, behavior: "smooth" });
-  } else if (estado.view === "list") {
-    const searchBar = $("search-container");
-    if (searchBar) searchBar.style.display = "block";
-    setView("list", false);
-    scrollTo({ top: 0, behavior: "smooth" });
-  } else if (estado.view === "detail") {
-    setView("detail", false);
-  }
-});
 function goHome() { $("product-view-container").innerHTML = ""; setView("home"); scrollTo({ top: 0, behavior: "smooth" }); }
 function goCategories() { $("product-view-container").innerHTML = ""; setView("home"); $("categories").scrollIntoView({ behavior: "smooth" }); }
 function hideProductView() { const s = $("search-container"); if (s) s.style.display = "block"; setView("list"); scrollTo({ top: 0, behavior: "smooth" }); }
@@ -1921,55 +1889,51 @@ addEventListener("scroll", () => { if (scrollY > 300) { btn.style.display = "fle
 btn.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 </script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getFirestore, collection, query, where, getDocs, getDoc, doc, limit, startAfter, documentId } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyCs7_ChkZMxbhsy1ZxiZbvL8jF0XQd4VgI",
-  authDomain: "topgaming-3b378.firebaseapp.com",
-  projectId: "topgaming-3b378",
-  storageBucket: "topgaming-3b378.firebasestorage.app",
-  messagingSenderId: "146243956092",
-  appId: "1:146243956092:web:1cc1c0dd3d75b6bbfc88f9"
-};
-const MP_ACTIVO = false;   // poner en true cuando el checkout con Mercado Pago esté listo
+const PRODUCTS_URL = "https://raw.githubusercontent.com/Martinconcetti/TopGaming/refs/heads/main/productos.json"; // Cambiá esta URL si tu JSON está en otro repo o rama de GitHub (ej. https://raw.githubusercontent.com/USUARIO/REPO/main/productos.json)
 const WA = "5492993258947", PAGE = 24, PH = "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27300%27 height=%27200%27%3E%3Crect width=%27100%25%27 height=%27100%25%27 fill=%27%23111%27/%3E%3Ctext x=%2750%25%27 y=%2750%25%27 fill=%27%23555%27 font-family=%27sans-serif%27 font-size=%2718%27 text-anchor=%27middle%27%3ESin imagen%3C/text%3E%3C/svg%3E";
 const LOGO = "https://res.cloudinary.com/dlgwd3dsq/image/upload/v1759531309/TopGaming_logo_superior_ecyw9c.png";
-const db = getFirestore(initializeApp(firebaseConfig));
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const thumb = (u, w) => u ? (u.includes("res.cloudinary.com") && u.includes("/upload/") && !/\/upload\/[a-z]+_/.test(u) ? u.replace("/upload/", `/upload/f_auto,q_auto,w_${w}/`) : u) : PH;
 const msg = t => `<p style="color:#aaa;padding:30px;text-align:center;grid-column:1/-1">${t}</p>`;
 const skeleton = Array(8).fill(`<div class="producto" style="opacity:.35;animation:pulsoGamer 1s infinite alternate"><div class="imagen"></div><h3>&nbsp;</h3><p class="precio">&nbsp;</p></div>`).join("");
-const ls = { get: k => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const toLegacy = d => ({ id: d.id, nombre: d.nombre || "", imagen: d.imagen || "", descripcion: d.descripcion || "",
-  precio_tarjeta: Number(d.precio || d.precioEfectivo || 0), precio_final: Number(d.precioEfectivo || 0), precio_3_cuotas: Number(d.precio3Cuotas || 0) });
-let CATS = null, cur = null, detalle = null;       // CATS = null → quedan las tarjetas fijas del HTML
-const mem = new Map(), docs = new Map();
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const toLegacy = d => ({
+  id: d.id,
+  nombre: d.nombre || "",
+  imagen: d.imagen || "",
+  descripcion: d.descripcion || "",
+  precio_tarjeta: Number(d.precio_tarjeta || d.precio || d.precio_final || d.precioEfectivo || 0),
+  precio_final: Number(d.precio_final || d.precioEfectivo || 0),
+  precio_3_cuotas: Number(d.precio_3_cuotas || d.precio3Cuotas || 0)
+});
 
-/* ================= CATEGORÍAS: se muestran al instante desde la copia local y se actualizan en segundo plano ================= */
+let ALL_PRODUCTS = null, loadPromise = null, cur = null, detalle = null;
+const docs = new Map();
+
+async function ensureProducts() {
+  if (ALL_PRODUCTS) return ALL_PRODUCTS;
+  if (!loadPromise) {
+    loadPromise = fetch(PRODUCTS_URL, { cache: "no-store" })
+      .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(list => {
+        const arr = Array.isArray(list) ? list : (list.productos || Object.values(list));
+        ALL_PRODUCTS = arr.filter(p => p && p.activo !== false && p.en_stock !== false);
+        docs.clear();
+        for (const p of ALL_PRODUCTS) docs.set(p.id, p);
+        return ALL_PRODUCTS;
+      })
+      .catch(e => { loadPromise = null; throw e; });
+  }
+  return loadPromise;
+}
+
+/* ================= CATEGORÍAS ================= */
 const grid = document.querySelector("#categories .category-grid");
 const slugOf = el => el.dataset.s || ((el.getAttribute("onclick") || "").match(/loadProducts\('([^']+)'/) || [])[1];
 grid.addEventListener("click", e => { const c = e.target.closest(".category-card"); const s = c && slugOf(c); if (s) loadProducts(s); });
-grid.addEventListener("mouseover", e => { const c = e.target.closest(".category-card"), s = c && slugOf(c); if (s && !mem.has(s)) first(s, getSt(s)).catch(() => {}); });   // precarga al pasar el mouse
-function mapCats(list) {
-  return list.map(c => ({ s: c.slug, n: c.nombre, i: c.imagen, p: c.parent || null, o: c.orden ?? 999, h: c.parent ? c.enInicio === true : c.enInicio !== false }))
-    .sort((a, b) => a.o - b.o || a.n.localeCompare(b.n));
-}
-function drawHome() {
-  grid.innerHTML = CATS.filter(c => c.h).map(c => `<div class="category-card" data-s="${esc(c.s)}"><img src="${esc(thumb(c.i, 500))}" alt="${esc(c.n)}" class="category-img" loading="lazy" decoding="async"><div class="category-overlay"></div><p class="category-text">${esc(c.n)}</p></div>`).join("");
-}
-(async () => {
-  const saved = ls.get("tg_cats");
-  if (saved && saved.l.length) { CATS = mapCats(saved.l); drawHome(); if (Date.now() - saved.t < 300000) return; }
-  try {
-    const list = (await getDocs(collection(db, "categorias"))).docs.map(d => d.data());
-    if (!list.length) return;
-    const nuevo = JSON.stringify(list); ls.set("tg_cats", { t: Date.now(), l: list });
-    if (!saved || JSON.stringify(saved.l) !== nuevo) { CATS = mapCats(list); drawHome(); if (cur) subUI(cur.slug.split("/")[0], cur.slug); }
-  } catch {}
-})();
+grid.addEventListener("mouseover", () => { ensureProducts().catch(() => {}); }, { once: true });
 
 /* ================= PRODUCTOS POR CATEGORÍA ================= */
-  const visible = p => p.activo !== false && !(p.stock != null && Number(p.stock) <= 0);
 function cardHTML(d, i) {
   const p = toLegacy(d), precio = p.precio_final || p.precio_tarjeta;
   return `<div class="producto" style="animation-delay:${Math.min(i, 12) * 0.05}s">
@@ -1979,83 +1943,72 @@ function cardHTML(d, i) {
   ${p.precio_final ? `<p class="precio-efectivo">Efectivo / Transferencia</p>` : ""}
   ${p.precio_tarjeta ? `<p class="precio-cuotas">Tarjeta: $ ${p.precio_tarjeta.toLocaleString("es-AR")}</p>` : ""}
   ${p.precio_3_cuotas ? `<p class="precio-cuotas">3 Cuotas de $ ${Math.ceil(p.precio_3_cuotas / 3).toLocaleString("es-AR")}</p>` : ""}
-  <button class="btn-vermas" onclick="verProducto('${d.id}')">Ver detalle</button></div>`;
+  <button class="btn-vermas" onclick="verProducto('${esc(d.id)}')">Ver detalle</button></div>`;
 }
-const getSt = slug => {
-  let st = mem.get(slug);
-  if (!st) { const c = ls.get("tg_p_" + slug); st = { items: c && Date.now() - c.t < 864e5 ? c.i : [], last: null, done: false, fresh: false, p: null }; mem.set(slug, st); }
-  return st;
-};
-async function fetchPage(slug, st, replace, all) {
-  const field = slug.includes("/") ? "subcategoria" : "categoria";
-  const snap = await getDocs(query(collection(db, "productos"), where(field, "==", slug), ...(!replace && st.last ? [startAfter(st.last)] : []), ...(all ? [] : [limit(PAGE)])));
-  const items = snap.docs.map(d => { const p = { id: d.id, ...d.data() }; docs.set(d.id, p); return p; }).filter(visible);
-  if (replace) st.items = items; else st.items.push(...items);
-  st.last = snap.docs[snap.docs.length - 1] || st.last; st.done = !!all || snap.size < PAGE;
+
+function getSubsFor(parent) {
+  const set = new Set();
+  const prefix = norm(parent) + "/";
+  for (const p of (ALL_PRODUCTS || [])) {
+    const cat = norm(p.categoria || "");
+    if (cat.startsWith(prefix)) set.add(p.categoria);
+  }
+  return [...set].sort((a, b) => a.localeCompare(b));
 }
-function first(slug, st) {   // primera página fresca: una sola vez por visita, y queda guardada para la próxima
-  if (!st.p) st.p = fetchPage(slug, st, true).then(() => { st.fresh = true; ls.set("tg_p_" + slug, { t: Date.now(), i: st.items.slice(0, PAGE) }); }).catch(e => { st.p = null; throw e; });
-  return st.p;
-}
+
 function subUI(parent, slug) {
-  const subs = (CATS || []).filter(x => x.p === parent), box = $("subcategory-container");
+  const subs = getSubsFor(parent), box = $("subcategory-container");
   if (!subs.length) { box.style.display = "none"; return; }
-  const isSub = slug !== parent, all = $("btnAll"), sel = $("subcategorySelect");
+  const isSub = norm(slug) !== norm(parent), all = $("btnAll"), sel = $("subcategorySelect");
   box.style.display = "flex"; all.classList.toggle("active", !isSub);
-  sel.innerHTML = `<option value="">Subcategoría</option>` + subs.map(x => `<option value="${esc(x.s)}">${esc(x.n.toUpperCase())}</option>`).join("");
-  sel.value = isSub ? slug : "";
+  sel.innerHTML = `<option value="">Subcategoría</option>` + subs.map(x => {
+    const label = x.includes("/") ? x.split("/").slice(1).join("/") : x;
+    return `<option value="${esc(x)}">${esc(label.toUpperCase())}</option>`;
+  }).join("");
+  sel.value = isSub ? subs.find(s => norm(s) === norm(slug)) || "" : "";
   all.onclick = () => loadProducts(parent);
   sel.onchange = () => sel.value && loadProducts(sel.value);
 }
-function more(c0) {
-  const st = c0.st;
-  $("pagination").innerHTML = st.fresh && !st.done ? `<button id="btnMore">Ver más productos</button>` : "";
+
+function renderListPage(c0) {
+  const slice = c0.items.slice(0, c0.shown);
+  const box = $("products-container");
+  box.innerHTML = slice.length ? slice.map(cardHTML).join("") : msg("No hay productos en esta categoría todavía.");
+  $("pagination").innerHTML = c0.shown < c0.items.length ? `<button id="btnMore">Ver más productos</button>` : "";
   const b = $("btnMore");
-  if (b) b.onclick = async () => {
-    b.disabled = true; b.textContent = "Cargando…"; const n0 = st.items.length;
-    try { await fetchPage(c0.slug, st, false); } catch {}
-    if (cur !== c0) return;
-    $("products-container").insertAdjacentHTML("beforeend", st.items.slice(n0).map(cardHTML).join(""));   // solo agrega: las tarjetas anteriores no se vuelven a animar
-    c0.sig = st.items.map(p => p.id).join(); more(c0);
+  if (b) b.onclick = () => {
+    const prev = c0.shown;
+    c0.shown += PAGE;
+    box.insertAdjacentHTML("beforeend", c0.items.slice(prev, c0.shown).map(cardHTML).join(""));
+    if (c0.shown >= c0.items.length) $("pagination").innerHTML = "";
   };
 }
-function renderAll(c0) {
-  const st = c0.st, sig = st.items.map(p => p.id).join(), box = $("products-container");
-  if (c0.sig !== sig || !box.children.length) {
-    box.innerHTML = st.items.length ? st.items.map(cardHTML).join("") : msg(`No hay productos en esta ${c0.slug.includes("/") ? "subcategoría" : "categoría"} todavía.`); c0.sig = sig;
-  }
-  more(c0);
-}
+
 async function loadProducts(slug) {
-  const parent = slug.split("/")[0], c = CATS && CATS.find(x => x.s === slug), st = getSt(slug), c0 = cur = { slug, st, sig: null };
+  const parent = slug.split("/")[0], c0 = cur = { slug, items: [], shown: PAGE };
   $("searchInput").value = ""; syncClear(); $("searchHeader").style.display = "none";
   setView("list"); scrollTo({ top: 0 });
-  $("products-title").innerText = (c ? c.n : slug).toUpperCase();
-  subUI(parent, slug); $("pagination").innerHTML = "";
-  if (st.items.length) renderAll(c0); else $("products-container").innerHTML = skeleton;   // lo guardado se ve al instante
-  try { await first(slug, st); } catch { if (!st.items.length && cur === c0) $("products-container").innerHTML = msg("No pudimos cargar los productos. Probá de nuevo en un momento."); return; }
-  if (cur === c0) renderAll(c0);
+  $("products-title").innerText = (slug.includes("/") ? slug.split("/").slice(1).join("/") : slug).toUpperCase();
+  $("pagination").innerHTML = "";
+  $("products-container").innerHTML = skeleton;
+  try {
+    const all = await ensureProducts();
+    if (cur !== c0) return;
+    const sNorm = norm(slug), isSub = slug.includes("/");
+    c0.items = all.filter(p => {
+      const cat = norm(p.categoria || "");
+      return isSub ? cat === sNorm : (cat === sNorm || cat.startsWith(sNorm + "/"));
+    });
+    subUI(parent, slug);
+    renderListPage(c0);
+  } catch {
+    if (cur === c0) $("products-container").innerHTML = msg("No pudimos cargar los productos. Probá de nuevo en un momento.");
+  }
 }
 window.loadProducts = loadProducts;
 
-/* ================= BUSCADOR (índice liviano armado por el dashboard) ================= */
-let IDX = null, seq = 0, timer;
-async function loadIndex() {
-  if (IDX) return IDX;
-  const meta = await getDoc(doc(db, "indice", "meta")), v = meta.exists() ? meta.data().v : 0;
-  if (!v) return IDX = [];
-  const saved = ls.get("tg_idx"); if (saved && saved.v === v) return IDX = saved.l;
-  const snaps = await Promise.all([...Array(8).keys()].map(i => getDoc(doc(db, "indice", "c" + i))));
-  IDX = snaps.flatMap(s => s.exists() ? s.data().l : []); ls.set("tg_idx", { v, l: IDX });
-  return IDX;
-}
-async function getMany(ids) {
-  const need = ids.filter(i => !docs.has(i)), parts = [];
-  for (let i = 0; i < need.length; i += 10) parts.push(getDocs(query(collection(db, "productos"), where(documentId(), "in", need.slice(i, i + 10)))));
-  (await Promise.all(parts)).forEach(s => s.docs.forEach(d => docs.set(d.id, { id: d.id, ...d.data() })));
-  return ids.map(i => docs.get(i)).filter(p => p && visible);
-}
-const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+/* ================= BUSCADOR ================= */
+let seq = 0, timer;
 async function buscar() {
   const texto = $("searchInput").value.trim().toLowerCase(), my = ++seq;
   if (!texto) return;
@@ -2064,26 +2017,28 @@ async function buscar() {
   $("searchResultsTitle").innerText = `RESULTADOS: "${texto.toUpperCase()}"`;
   $("products-container").innerHTML = skeleton;
   try {
-    const idx = await loadIndex(), words = norm(texto).split(/\s+/).filter(Boolean), compact = words.join("");
-    const pool = idx.length ? idx.map(s => { const k = s.indexOf("|"); return [s.slice(0, k), s.slice(k + 1)]; }) : [...docs.values()].map(p => [p.id, p.nombre || ""]);
+    const all = await ensureProducts();
+    if (my !== seq) return;
+    const words = norm(texto).split(/\s+/).filter(Boolean), compact = words.join("");
     const hits = [];
-    for (const [id, name] of pool) {
+    for (const p of all) {
+      const name = p.nombre || "";
       const n = norm(name);
-      if (words.every(w => n.includes(w)) || n.replace(/[\s\-_./]/g, "").includes(compact)) hits.push([n.startsWith(words[0]) ? 0 : n.includes(" " + words[0]) ? 1 : 2, name.length, id]);
+      if (words.every(w => n.includes(w)) || n.replace(/[\s\-_./]/g, "").includes(compact)) {
+        hits.push([n.startsWith(words[0]) ? 0 : n.includes(" " + words[0]) ? 1 : 2, name.length, p]);
+      }
     }
     hits.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    const ids = hits.map(x => x[2]);
-    if (my !== seq) return;
-    const items = await getMany(ids.slice(0, PAGE)); if (my !== seq) return;
-    $("products-container").innerHTML = items.length ? items.map(cardHTML).join("") : msg("No encontramos productos con esa búsqueda.");
-    if (ids.length > PAGE) $("pagination").innerHTML = `<p style="color:#9ca3af;text-align:center">Mostrando ${PAGE} de ${ids.length}. Escribí más palabras para afinar la búsqueda.</p>`;
+    const items = hits.map(x => x[2]);
+    $("products-container").innerHTML = items.length ? items.slice(0, PAGE).map(cardHTML).join("") : msg("No encontramos productos con esa búsqueda.");
+    if (items.length > PAGE) $("pagination").innerHTML = `<p style="color:#9ca3af;text-align:center">Mostrando ${PAGE} de ${items.length}. Escribí más palabras para afinar la búsqueda.</p>`;
   } catch { if (my === seq) $("products-container").innerHTML = msg("No pudimos buscar en este momento. Probá de nuevo."); }
 }
 $("searchInput").addEventListener("input", () => {
   closeMenu(); clearTimeout(timer); syncClear();
   if (!$("searchInput").value.trim()) {
     const estabaBuscando = desdeBusqueda; seq++; desdeBusqueda = false; $("searchHeader").style.display = "none";
-    if (estabaBuscando) showCategories();      // si solo estaba escribiendo, no se mueve nada de lugar
+    if (estabaBuscando) showCategories();
     return;
   }
   timer = setTimeout(buscar, 250);
@@ -2092,13 +2047,13 @@ $("searchInput").addEventListener("keydown", e => {
   if (e.key === "Enter") { e.preventDefault(); clearTimeout(timer); buscar(); $("searchInput").blur(); }
   else if (e.key === "Escape") clearSearch(true);
 });
-$("searchInput").addEventListener("focus", () => { loadIndex().catch(() => {}); });   // deja listo el índice mientras escribís
+$("searchInput").addEventListener("focus", () => { ensureProducts().catch(() => {}); });
 
 /* ================= DETALLE ================= */
 window.verProducto = async id => {
   setView("detail"); const cont = $("product-view-container"); cont.innerHTML = msg("Cargando…"); scrollTo({ top: 0 });
-  let d = docs.get(id);
-  if (!d) { try { const s = await getDoc(doc(db, "productos", id)); if (s.exists()) d = { id, ...s.data() }; } catch {} }
+  if (!docs.has(id)) { try { await ensureProducts(); } catch {} }
+  const d = docs.get(id);
   if (!d) { cont.innerHTML = msg("Este producto ya no está disponible."); return; }
   const p = detalle = toLegacy(d);
   cont.innerHTML = `
@@ -2144,7 +2099,8 @@ window.verProducto = async id => {
            style="display: flex; align-items: center; justify-content: center; gap: 10px; background: #25d366; color: #fff; padding: 15px; border-radius: 10px; font-weight: 700; font-size: 18px; text-align: center; text-decoration: none; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3); transition: transform 0.2s, background 0.2s;">
           <i class="fab fa-whatsapp" style="font-size: 22px;"></i> Consultar por WhatsApp
         </a>
-${MP_ACTIVO ? `<button id="btn-pagar-mp" onclick="iniciarPagoMercadoPago()"
+ <!-- 
+  <button id="btn-pagar-mp" onclick="iniciarPagoMercadoPago()"
    style="display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; background: linear-gradient(180deg, #1f2937 0%, #111827 100%); color: #ffffff; border-radius: 4px; font-weight: 600; font-size: 15px; width: 100%; cursor: pointer; border: 1px solid #374151; font-family: 'Chakra Petch', sans-serif; text-transform: uppercase; letter-spacing: 2px; position: relative; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 4px 10px rgba(0,0,0,0.5); transition: all 0.2s ease;">
   
   <div style="display: flex; align-items: center; gap: 12px;">
@@ -2157,7 +2113,8 @@ ${MP_ACTIVO ? `<button id="btn-pagar-mp" onclick="iniciarPagoMercadoPago()"
   </div>
 
   <div class="linea-neon" style="position: absolute; bottom: -1px; left: 0; width: 100%; height: 2px; background: #00d9ff; box-shadow: 0 0 8px #00d9ff; transition: all 0.3s ease;"></div>
-</button>` : ""}
+</button>
+ -->
 
         <button class="btn-volver" onclick="hideProductView()" style="background: transparent; border: 1px solid #1f2937; color: #9ca3af; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px; transition: all 0.2s; font-family: inherit;">
           ← Volver al catálogo
@@ -2176,7 +2133,6 @@ ${MP_ACTIVO ? `<button id="btn-pagar-mp" onclick="iniciarPagoMercadoPago()"
   cont.scrollIntoView({ behavior: "smooth" });
 };
 window.iniciarPagoMercadoPago = () => {
-  if (!MP_ACTIVO) return;
   const btn = $("btn-pagar-mp"), p = detalle; if (!p) return;
   btn.disabled = true;
   fetch("https://topgaming-backend.vercel.app/api", { method: "POST", headers: { "Content-Type": "application/json" },
@@ -2185,6 +2141,7 @@ window.iniciarPagoMercadoPago = () => {
     .then(d => { if (d.init_point) location.href = d.init_point; else { alert("No pudimos iniciar el pago. Probá de nuevo en unos minutos."); btn.disabled = false; } })
     .catch(() => { alert("No pudimos iniciar el pago. Verificá tu conexión y probá de nuevo."); btn.disabled = false; });
 };
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 </body>
 </html>
